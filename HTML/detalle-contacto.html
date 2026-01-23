@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Contacto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- VIDEO DE FONDO -->
+    <video autoplay muted loop class="video-fondo">
+        <source src="img/video.mp4" type="video/mp4">
+    </video>
+    
+    <header>
+        <h1>Detalle del Contacto</h1>
+        <a href="contactos.html" class="btn">Volver a Contactos</a>
+    </header>
+
+    <section class="detalle-contacto">
+        <img src="" alt="Foto del contacto" class="foto-contacto" id="foto">
+        <ul id="info-contacto">
+            <!-- La información se cargará aquí -->
+        </ul>
+    </section>
+
+    <script>
+        // Array con información de los contactos
+        const contactos = [
+            {
+                nombre: "Juan Pérez",
+                telefono: "555-1234",
+                correo: "juanperez@mail.com",
+                direccion: "Ciudad, País",
+                notas: "Amigo de la universidad",
+                foto: "img/images6.jpeg"
+            },
+            {
+                nombre: "María López",
+                telefono: "555-5678",
+                correo: "marialopez@mail.com",
+                direccion: "Ciudad, País",
+                notas: "Compañera de trabajo",
+                foto: "img/images2.jpeg"
+            },
+            {
+                nombre: "Carlos García",
+                telefono: "555-9012",
+                correo: "carlosgarcia@mail.com",
+                direccion: "Ciudad, País",
+                notas: "Vecino y amigo del gimnasio",
+                foto: "img/images4.jpeg"
+            },
+            {
+                nombre: "Laura Martínez",
+                telefono: "555-3456",
+                correo: "lauramartinez@mail.com",
+                direccion: "Ciudad, País",
+                notas: "Amiga de la infancia",
+                foto: "img/images3.jpeg"
+            },
+            {
+                nombre: "Pedro Sánchez",
+                telefono: "555-7890",
+                correo: "pedrosanchez@mail.com",
+                direccion: "Ciudad, País",
+                notas: "Socio del proyecto",
+                foto: "img/images5.jpeg"
+            }
+        ];
+
+        // Obtener el index desde la URL
+        const params = new URLSearchParams(window.location.search);
+        const index = params.get('index');
+
+        if(index !== null && contactos[index]) {
+            const contacto = contactos[index];
+            document.getElementById('foto').src = contacto.foto;
+            document.getElementById('info-contacto').innerHTML = `
+                <li><strong>Nombre:</strong> ${contacto.nombre}</li>
+                <li><strong>Teléfono:</strong> ${contacto.telefono}</li>
+                <li><strong>Correo:</strong> ${contacto.correo}</li>
+                <li><strong>Dirección:</strong> ${contacto.direccion}</li>
+                <li><strong>Notas:</strong> ${contacto.notas}</li>
+            `;
+        } else {
+            document.getElementById('info-contacto').innerHTML = "<li>Contacto no encontrado.</li>";
+            document.getElementById('foto').src = "img/default.png"; // Imagen por defecto
+        }
+    </script>
+
+</body>
+</html>
