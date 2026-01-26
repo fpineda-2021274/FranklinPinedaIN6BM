@@ -3,25 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Agenda Web</title>
+    <title>Agenda Web - Dashboard</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
     <!-- VIDEO DE FONDO -->
     <video autoplay muted loop class="video-fondo">
-        <source src="img/video2.mp4" type="video/mp4">
+        <source src="img/video.mp4" type="video/mp4">
     </video>
 
-    <!-- CONTENEDOR LOGIN -->
-    <div class="login-container">
-        <div class="login-box">
-            <h2>Iniciar Sesión</h2>
-            <form action="menu.html">
-                <input type="email" placeholder="Correo electrónico" required>
-                <input type="password" placeholder="Contraseña" required>
-                <button type="submit">Iniciar Sesión</button>
-            </form>
+    <!-- DATOS DEL LOGIN (ESQUINA) -->
+    <div id="datos-login"></div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="dashboard-container">
+        <h1>Bienvenido a tu Agenda</h1>
+        <p>Selecciona un apartado para comenzar</p>
+
+        <div class="menu-apartados">
+            <a href="contactos.html" class="btn-apartado">📇 Contactos</a>
+            <a href="favoritos.html" class="btn-apartado">⭐ Favoritos</a>
+            <a href="perfil.html" class="btn-apartado">👤 Mi Perfil</a>
+            <a href="todo.html" class="btn-apartado">📝 ToDo List</a>
+            <a href="nuevo-contacto.html" class="btn-apartado">➕ Nuevo Contacto</a>
+            <a href="login.html" class="btn-apartado">Inicio</a>
         </div>
     </div>
+
+    <!-- SCRIPT -->
+    <script>
+        const usuario = localStorage.getItem("usuario");
+        const password = localStorage.getItem("passwordUsuario");
+
+        if (usuario && password) {
+            document.getElementById("datos-login").innerHTML =
+                "<strong>Usuario:</strong> " + usuario + "<br>" +
+                "<strong>Contraseña:</strong> " + password;
+        } else {
+            document.getElementById("datos-login").innerText =
+                "No hay sesión iniciada";
+        }
+    </script>
+
 </body>
 </html>
