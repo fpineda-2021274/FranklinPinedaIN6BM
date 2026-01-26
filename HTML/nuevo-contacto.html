@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Contacto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <video autoplay muted loop class="video-fondo">
+        <source src="img/video.mp4" type="video/mp4">
+    </video>
+    
+    <header>
+        <h1>Agregar Nuevo Contacto</h1>
+        <a href="contactos.html" class="btn">Volver a Contactos</a>
+    </header>
+
+    <section class="form-contacto">
+        <form id="form-nuevo-contacto">
+            <input type="text" placeholder="Nombre completo" id="nombre" required>
+            <input type="text" placeholder="Teléfono" id="telefono" required>
+            <input type="email" placeholder="Correo" id="correo" required>
+            <input type="text" placeholder="Dirección" id="direccion">
+            <textarea placeholder="Notas" id="notas"></textarea>
+            <button type="submit">Agregar Contacto</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
